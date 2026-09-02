@@ -1,0 +1,6 @@
+
+#ifndef H4X_VIRTIO_H
+#define H4X_VIRTIO_H
+#define VIRTIO0 0x10001000UL
+#define VIRTIO_MAGIC 0x74726976
+#endif

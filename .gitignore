@@ -1,0 +1,11 @@
+build/
+__pycache__/
+*.pyc
+*.pdf
+qa_render/
+qa_text.json
+assets/
+docs/
+build_*pdf.py
+build_handbook*.py
+handbook_extra_en.py
