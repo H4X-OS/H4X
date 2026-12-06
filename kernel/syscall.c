@@ -26,6 +26,7 @@ static int (*handlers[NSYSCALL])(struct trapframe *) = {
   [SYS_dup] = sys_dup, [SYS_pipe] = sys_pipe, [SYS_readdir] = sys_readdir,
   [SYS_ps] = sys_ps, [SYS_pwd] = sys_pwd, [SYS_uptime] = sys_uptime,
   [SYS_enter_child] = sys_enter_child, [SYS_leave_child] = sys_leave_child,
+  [SYS_getppid] = sys_getppid,
 };
 
 static uint64 arg(struct trapframe *tf, int n) {

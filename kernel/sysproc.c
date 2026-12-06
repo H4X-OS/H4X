@@ -46,6 +46,12 @@ int sys_getpid(struct trapframe *tf) {
   return p ? p->pid : -1;
 }
 
+int sys_getppid(struct trapframe *tf) {
+    (void)tf;
+    struct proc *p = myproc();
+    return p ? p->parent_pid : -1;
+}
+
 int sys_sleep(struct trapframe *tf) {
   int n;
   if (sys_argint(tf, 0, &n) < 0) return -1;

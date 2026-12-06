@@ -21,6 +21,7 @@ int wait(int *status);
 int kill(int pid);
 int exec(const char *name);
 int getpid(void);
+int getppid(void);
 int sleep(int ticks);
 int enter_child(int child_pid);
 int leave_child(int parent_pid);

@@ -23,6 +23,7 @@ int wait(int *status) { return (int)usyscall(SYS_wait, (long)status, 0, 0, 0, 0)
 int kill(int pid) { return (int)usyscall(SYS_kill, pid, 0, 0, 0, 0); }
 int exec(const char *name) { return (int)usyscall(SYS_exec, (long)name, 0, 0, 0, 0); }
 int getpid(void) { return (int)usyscall(SYS_getpid, 0, 0, 0, 0, 0); }
+int getppid(void) { return (int)usyscall(SYS_getppid, 0, 0, 0, 0, 0); }
 int sleep(int ticks) { return (int)usyscall(SYS_sleep, ticks, 0, 0, 0, 0); }
 int enter_child(int child_pid) {
   return (int)usyscall(SYS_enter_child, child_pid, 0, 0, 0, 0);
