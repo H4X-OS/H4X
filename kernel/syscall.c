@@ -8,15 +8,32 @@
 #include "defs.h"
 #include "syscall.h"
 
-int sys_fork(struct trapframe *); int sys_exit(struct trapframe *); int sys_wait(struct trapframe *);
-int sys_kill(struct trapframe *); int sys_exec(struct trapframe *); int sys_getpid(struct trapframe *);
-int sys_sleep(struct trapframe *); int sys_open(struct trapframe *); int sys_close(struct trapframe *);
-int sys_read(struct trapframe *); int sys_write(struct trapframe *); int sys_fstat(struct trapframe *);
-int sys_mkdir(struct trapframe *); int sys_chdir(struct trapframe *); int sys_unlink(struct trapframe *);
-int sys_dup(struct trapframe *); int sys_pipe(struct trapframe *); int sys_readdir(struct trapframe *);
-int sys_ps(struct trapframe *); int sys_pwd(struct trapframe *); int sys_uptime(struct trapframe *);
-int sys_enter_child(struct trapframe *); int sys_leave_child(struct trapframe *);
+int sys_fork(struct trapframe *);
+int sys_exit(struct trapframe *);
+int sys_wait(struct trapframe *);
+int sys_kill(struct trapframe *);
+int sys_exec(struct trapframe *);
+int sys_getpid(struct trapframe *);
+int sys_sleep(struct trapframe *);
+int sys_open(struct trapframe *);
+int sys_close(struct trapframe *);
+int sys_read(struct trapframe *);
+int sys_write(struct trapframe *);
+int sys_fstat(struct trapframe *);
+int sys_mkdir(struct trapframe *);
+int sys_chdir(struct trapframe *);
+int sys_unlink(struct trapframe *);
+int sys_dup(struct trapframe *);
+int sys_pipe(struct trapframe *);
+int sys_readdir(struct trapframe *);
+int sys_ps(struct trapframe *);
+int sys_pwd(struct trapframe *);
+int sys_uptime(struct trapframe *);
+int sys_enter_child(struct trapframe *);
+int sys_leave_child(struct trapframe *);
 int sys_getppid(struct trapframe *);
+int sys_waitpid(struct trapframe *);
+
 
 static int (*handlers[NSYSCALL])(struct trapframe *) = {
   [SYS_fork] = sys_fork, [SYS_exit] = sys_exit, [SYS_wait] = sys_wait,
@@ -27,7 +44,7 @@ static int (*handlers[NSYSCALL])(struct trapframe *) = {
   [SYS_dup] = sys_dup, [SYS_pipe] = sys_pipe, [SYS_readdir] = sys_readdir,
   [SYS_ps] = sys_ps, [SYS_pwd] = sys_pwd, [SYS_uptime] = sys_uptime,
   [SYS_enter_child] = sys_enter_child, [SYS_leave_child] = sys_leave_child,
-  [SYS_getppid] = sys_getppid,
+  [SYS_getppid] = sys_getppid, [SYS_waitpid] = sys_waitpid,
 };
 
 static uint64 arg(struct trapframe *tf, int n) {
