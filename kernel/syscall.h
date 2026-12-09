@@ -27,7 +27,9 @@
 #define SYS_uptime    21
 #define SYS_enter_child 22
 #define SYS_leave_child 23
-#define NSYSCALL      24
+#define SYS_getppid 24
+#define SYS_waitpid 25
+#define NSYSCALL      26
 
 struct trapframe;
 void syscall(struct trapframe *tf);

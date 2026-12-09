@@ -28,6 +28,20 @@ int sys_wait(struct trapframe *tf) {
   return pid;
 }
 
+
+int sys_waitpid(struct trapframe *tf) {
+  int id;
+  uint64 addr;
+  int status = 0;
+  if (sys_argint(tf, 0, &id) < 0) return -1;
+  if (sys_argaddr(tf, 1, &addr) < 0) return -1;
+  int pid = waitpidproc(id, &status);
+  if (pid >= 0 && copyout(addr, &status, sizeof(status)) < 0) return -1;
+
+  return pid;
+}
+
+
 int sys_kill(struct trapframe *tf) {
   int pid;
   if (sys_argint(tf, 0, &pid) < 0) return -1;
@@ -44,6 +58,12 @@ int sys_getpid(struct trapframe *tf) {
   (void)tf;
   struct proc *p = myproc();
   return p ? p->pid : -1;
+}
+
+int sys_getppid(struct trapframe *tf) {
+    (void)tf;
+    struct proc *p = myproc();
+    return p ? p->parent_pid : -1;
 }
 
 int sys_sleep(struct trapframe *tf) {

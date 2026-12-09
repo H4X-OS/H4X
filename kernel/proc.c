@@ -103,12 +103,6 @@ int enter_childproc(int child_pid) {
     return -1;
   }
 
-
-
-
-
-
-
   parent->state = P_SLEEPING;
   child->state = P_RUNNING;
   child->tf = parent->tf;
@@ -165,6 +159,22 @@ int waitproc(int *status) {
   acquire(&ptable_lock);
   for (int i = 0; i < NPROC; i++) {
     if (ptable[i].parent_pid == current->pid && ptable[i].state == P_ZOMBIE) {
+      int pid = ptable[i].pid;
+      if (status) *status = ptable[i].exit_status;
+      ptable[i].state = P_UNUSED;
+      release(&ptable_lock);
+      return pid;
+    }
+  }
+  release(&ptable_lock);
+  return -1;
+}
+
+int waitpidproc(int id, int *status) {
+  if (!current) return -1;
+  acquire(&ptable_lock);
+  for (int i = 0; i < NPROC; i++) {
+    if (ptable[i].parent_pid == current->pid && ptable[i].state == P_ZOMBIE && ptable[i].pid == id) {
       int pid = ptable[i].pid;
       if (status) *status = ptable[i].exit_status;
       ptable[i].state = P_UNUSED;

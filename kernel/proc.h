@@ -46,6 +46,7 @@ int leave_childproc(int parent_pid);
 int execproc(const char *name);
 void exitproc(int status);
 int waitproc(int *status);
+int waitpidproc(int id, int *status);
 int killproc(int pid);
 int proc_snapshot(struct uproc *dst, int max);
 void scheduler(void);
